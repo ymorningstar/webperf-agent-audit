@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atlas &amp; Sand — Egypt, unhurried</title>
+  <meta name="description" content="Small-group journeys through Siwa, Luxor, and Aswan, designed around long lunches and slow trains.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="theme.css">
+  <script src="app.js"></script>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <a class="brand" href="#top" aria-label="Atlas and Sand home">
+      <span class="brand-mark" aria-hidden="true">⌁</span>
+      <span>Atlas <em>&amp;</em> Sand</span>
+    </a>
+    <nav aria-label="Primary">
+      <a href="#journeys">Journeys</a>
+      <a href="#philosophy">Philosophy</a>
+      <a href="#planner">Plan</a>
+    </nav>
+    <button class="header-cta" id="plan-trip" type="button">Plan my trip</button>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero-media">
+        <img class="hero-image" src="assets/hero.jpg" alt="Pyramids and dunes at golden hour near Siwa">
+        <div class="hero-scrim" aria-hidden="true"></div>
+      </div>
+      <div class="hero-copy">
+        <p class="eyebrow">Small-group journeys · autumn 2026</p>
+        <h1>Egypt,<br><span>unhurried.</span></h1>
+        <p class="lede">Seven days between the desert and the Nile. No 5 a.m. coaches, no checklist tourism — just long lunches, cold mint tea, and rooms with real windows.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#journeys">See the journeys</a>
+          <a class="text-link" href="#philosophy">Why slow travel →</a>
+        </div>
+        <dl class="hero-facts">
+          <div><dt>8</dt><dd>guests, maximum</dd></div>
+          <div><dt>7</dt><dd>nights on the ground</dd></div>
+          <div><dt>2</dt><dd>internal trains</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="journeys" id="journeys">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Three ways in</p>
+          <h2>Choose a rhythm</h2>
+        </div>
+        <p class="section-note">Every route is led by an Egyptian guide who lives within an hour of the first stop.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <img src="assets/siwa.jpg" alt="Dunes outside Siwa at sunset" class="card-image">
+          <div class="card-body">
+            <p class="card-kicker">Desert · 6 nights</p>
+            <h3>Siwa, slowly</h3>
+            <p>Salt lakes, palm shade, and a night under the stars. Built around two long drives and one very good date farm.</p>
+            <div class="card-foot"><span>from $1,480</span><a href="#planner" class="text-link">Ask about Siwa →</a></div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="assets/luxor.jpg" alt="The Theban necropolis at first light" class="card-image">
+          <div class="card-body">
+            <p class="card-kicker">Nile · 7 nights</p>
+            <h3>Luxor, after hours</h3>
+            <p>The west bank before the gates open, then a shaded roof and a cold beer while the day-trippers queue.</p>
+            <div class="card-foot"><span>from $1,920</span><a href="#planner" class="text-link">Ask about Luxor →</a></div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="assets/aswan.jpg" alt="Feluccas on the Nile near Aswan" class="card-image">
+          <div class="card-body">
+            <p class="card-kicker">River · 8 nights</p>
+            <h3>Aswan to the delta</h3>
+            <p>Two nights on a felucca, one on a sleeper train, and a final dinner in a Cairo apartment with too many books.</p>
+            <div class="card-foot"><span>from $2,240</span><a href="#planner" class="text-link">Ask about Aswan →</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="philosophy" id="philosophy">
+      <div class="quote">
+        <p class="eyebrow">Field note 014</p>
+        <blockquote>“The best hour of the trip was unplanned: tea in a doorway in Aswan while the ferry filled up.”</blockquote>
+        <p class="quote-by">Mariam, guide since 2014</p>
+      </div>
+      <div class="principles">
+        <div><span class="num">01</span><h3>Fewer places</h3><p>Three bases, not seven. We trade coverage for the chance to be recognized by the baker.</p></div>
+        <div><span class="num">02</span><h3>Local first</h3><p>Every hotel, driver, and guide is Egyptian-owned. Your fee stays within one hour of where you sleep.</p></div>
+        <div><span class="num">03</span><h3>Room to wander</h3><p>Each day keeps a four-hour window with nothing scheduled and a guide who will draw you a map.</p></div>
+      </div>
+    </section>
+
+    <section class="planner" id="planner">
+      <div class="planner-copy">
+        <p class="eyebrow">Start with a conversation</p>
+        <h2>Tell us what you want to remember.</h2>
+        <p>No deposit, no automated itinerary. A human reads this and writes back within two working days.</p>
+        <ul class="planner-list">
+          <li>Dates flexible? Say so — October is quieter than November.</li>
+          <li>Traveling with children under 12? We will reroute the desert day.</li>
+          <li>Arabic, English, or both — the reply comes in whichever you use.</li>
+        </ul>
+      </div>
+      <form class="planner-form" id="trip-form" action="#" method="post">
+        <label>Your name<input type="text" name="name" autocomplete="name" placeholder="Nour Hassan"></label>
+        <label>Email<input type="email" name="email" autocomplete="email" placeholder="nour@example.com"></label>
+        <div class="form-row">
+          <label>Journey<select name="journey"><option>Siwa, slowly</option><option>Luxor, after hours</option><option>Aswan to the delta</option></select></label>
+          <label>Month<select name="month"><option>October 2026</option><option>November 2026</option><option>March 2027</option></select></label>
+        </div>
+        <label>What would make the trip yours?<textarea name="note" rows="3" placeholder="We would rather take one slow train than three fast flights."></textarea></label>
+        <button class="button button-primary" type="submit">Send the note</button>
+        <p class="form-note" id="form-status" role="status">We reply within two working days.</p>
+      </form>
+    </section>
+
+    <section class="stats-strip" aria-label="Atlas and Sand in numbers">
+      <div><strong>412</strong><span>guests hosted since 2019</span></div>
+      <div><strong>96%</strong><span>would travel with us again</span></div>
+      <div><strong>11</strong><span>Egyptian-owned partners</span></div>
+      <div><strong>0</strong><span>carbon-offset certificates we cannot explain</span></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">⌁</span> Atlas <em>&amp;</em> Sand</div>
+    <p>Cairo · Siwa · Aswan. A small studio, not a booking platform.</p>
+    <p class="footer-small">hello@atlasandsand.example · +20 2 0000 0000</p>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

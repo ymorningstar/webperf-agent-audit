@@ -1,0 +1,21 @@
+{
+  "name": "Atlas & Sand storefront budget",
+  "metrics": {
+    "lcp_ms": 2500,
+    "cls": 0.1,
+    "inp_ms": 200,
+    "tbt_ms": 300
+  },
+  "resources": {
+    "total_js_bytes": 350000,
+    "total_css_bytes": 100000,
+    "total_transfer_bytes": 1200000,
+    "requests": 45,
+    "render_blocking_requests": 2,
+    "unused_js_bytes": 180000
+  },
+  "rules": {
+    "require_cache_headers": true,
+    "max_image_bytes": 200000
+  }
+}

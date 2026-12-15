@@ -1,0 +1,68 @@
+/* Atlas & Sand — second blocking theme layer. */
+:root {
+  --sand-50: #fdf8ee;
+  --sand-100: #f6f0e4;
+  --sand-200: #efe6d6;
+  --sand-300: #ded0ba;
+  --ink-900: #211b17;
+  --ink-700: #51453c;
+  --ink-500: #6b5b4f;
+  --clay-600: #a3572f;
+  --clay-700: #8a4727;
+  --sea-600: #2f6f68;
+  --radius-card: 3px;
+  --shadow-soft: 0 18px 40px rgba(74, 51, 33, 0.12);
+}
+::selection { background: #d8a06a; color: #211b17; }
+:focus-visible { outline: 2px solid #a3572f; outline-offset: 3px; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid #a3572f;
+  outline-offset: 3px;
+}
+.site-header { box-shadow: 0 1px 0 rgba(33, 27, 23, 0.04); }
+.site-header.scrolled { background: rgba(246, 240, 228, 0.98); box-shadow: 0 8px 26px rgba(33, 27, 23, 0.08); }
+.hero-copy { position: relative; }
+.hero-copy::after {
+  content: "";
+  position: absolute;
+  right: clamp(18px, 4vw, 54px);
+  bottom: clamp(16px, 3vw, 44px);
+  width: 84px;
+  height: 84px;
+  border: 1px solid rgba(33, 27, 23, 0.18);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.card-image { background: #d8b07e; }
+.card:nth-child(2) .card-kicker { color: var(--sea-600); }
+.card:nth-child(3) .card-kicker { color: #7a5a2f; }
+.button-primary:active { transform: translateY(1px); }
+.header-cta:active { transform: translateY(1px); }
+.planner-form input:hover, .planner-form select:hover, .planner-form textarea:hover { border-color: rgba(33, 27, 23, 0.38); }
+.planner-form input::placeholder, .planner-form textarea::placeholder { color: #9a8a7b; }
+.planner-form input:focus, .planner-form select:focus, .planner-form textarea:focus { border-color: var(--clay-600); background: #fffef9; }
+.site-footer a { color: #e8d8c2; }
+.promo-strip strong { letter-spacing: 0.02em; }
+.promo-strip .promo-close {
+  margin-left: 12px;
+  border: 0;
+  background: transparent;
+  color: #fff8ec;
+  font-size: 18px;
+  line-height: 1;
+  padding: 4px 8px;
+}
+.planner-panel { display: block; }
+.stats-strip div:nth-child(2) strong { color: var(--sea-600); }
+.stats-strip div:nth-child(4) strong { color: var(--clay-600); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.001ms !important; animation-duration: 0.001ms !important; }
+}
+@media print {
+  .site-header, .site-footer, .hero-actions, .planner-form, .promo-strip, .toast { display: none !important; }
+  body { background: #fff; color: #000; }
+  .hero { min-height: 0; grid-template-columns: 1fr; }
+  .hero-media { display: none; }
+  .philosophy { background: #fff; color: #000; }
+}
