@@ -1,0 +1,7 @@
+node_modules/
+dist/
+reports/
+.audit-cache/
+*.log
+.env
+trace.json
