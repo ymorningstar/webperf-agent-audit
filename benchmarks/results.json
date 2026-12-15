@@ -1,0 +1,278 @@
+{
+  "url": "http://127.0.0.1:4173/",
+  "budget": {
+    "name": "Atlas & Sand storefront budget",
+    "score": 42,
+    "passed": false,
+    "passedCount": 5,
+    "totalCount": 12,
+    "checks": [
+      {
+        "id": "lcp_ms",
+        "label": "LCP",
+        "category": "metric",
+        "actual": 5992,
+        "limit": 2500,
+        "unit": "ms",
+        "comparison": "max",
+        "passed": false
+      },
+      {
+        "id": "cls",
+        "label": "CLS",
+        "category": "metric",
+        "actual": 0.041,
+        "limit": 0.1,
+        "unit": "score",
+        "comparison": "max",
+        "passed": true
+      },
+      {
+        "id": "inp_ms",
+        "label": "INP (lab interaction)",
+        "category": "metric",
+        "actual": 272,
+        "limit": 200,
+        "unit": "ms",
+        "comparison": "max",
+        "passed": false
+      },
+      {
+        "id": "tbt_ms",
+        "label": "Total blocking time",
+        "category": "metric",
+        "actual": 966,
+        "limit": 300,
+        "unit": "ms",
+        "comparison": "max",
+        "passed": false
+      },
+      {
+        "id": "total_js_bytes",
+        "label": "JavaScript transfer",
+        "category": "resource",
+        "actual": 288224,
+        "limit": 350000,
+        "unit": "bytes",
+        "comparison": "max",
+        "passed": true
+      },
+      {
+        "id": "total_css_bytes",
+        "label": "CSS transfer",
+        "category": "resource",
+        "actual": 13020,
+        "limit": 100000,
+        "unit": "bytes",
+        "comparison": "max",
+        "passed": true
+      },
+      {
+        "id": "total_transfer_bytes",
+        "label": "All transfer",
+        "category": "resource",
+        "actual": 1199165,
+        "limit": 1200000,
+        "unit": "bytes",
+        "comparison": "max",
+        "passed": true
+      },
+      {
+        "id": "requests",
+        "label": "Requests",
+        "category": "resource",
+        "actual": 9,
+        "limit": 45,
+        "unit": "count",
+        "comparison": "max",
+        "passed": true
+      },
+      {
+        "id": "render_blocking_requests",
+        "label": "Render-blocking requests",
+        "category": "resource",
+        "actual": 3,
+        "limit": 2,
+        "unit": "count",
+        "comparison": "max",
+        "passed": false
+      },
+      {
+        "id": "unused_js_bytes",
+        "label": "Unused JavaScript",
+        "category": "resource",
+        "actual": 280302,
+        "limit": 180000,
+        "unit": "bytes",
+        "comparison": "max",
+        "passed": false
+      },
+      {
+        "id": "cache_missing_count",
+        "label": "Missing cache headers",
+        "category": "rule",
+        "actual": 7,
+        "limit": 0,
+        "unit": "count",
+        "comparison": "max",
+        "passed": false
+      },
+      {
+        "id": "oversized_images",
+        "label": "Oversized images",
+        "category": "rule",
+        "actual": 1,
+        "limit": 0,
+        "unit": "count",
+        "comparison": "max",
+        "passed": false
+      }
+    ]
+  },
+  "vitals": {
+    "lcpMs": 5992,
+    "lcpElement": "img.hero-image",
+    "cls": 0.041,
+    "inpMs": 272,
+    "tbtMs": 966,
+    "fcpMs": 5472,
+    "domContentLoadedMs": 4921,
+    "loadMs": 6081
+  },
+  "summary": {
+    "requests": 9,
+    "failedRequests": 0,
+    "totalTransferBytes": 1199165,
+    "jsBytes": 288224,
+    "cssBytes": 13020,
+    "imageBytes": 890225,
+    "fontBytes": 0,
+    "htmlBytes": 7513,
+    "thirdPartyRequests": 0,
+    "thirdPartyBytes": 0,
+    "cacheMissingCount": 7
+  },
+  "renderBlocking": [
+    {
+      "url": "http://127.0.0.1:4173/styles.css",
+      "kind": "stylesheet",
+      "transferBytes": 10220,
+      "durationMs": 323.3,
+      "inlined": false
+    },
+    {
+      "url": "http://127.0.0.1:4173/theme.css",
+      "kind": "stylesheet",
+      "transferBytes": 2800,
+      "durationMs": 229.9,
+      "inlined": false
+    },
+    {
+      "url": "http://127.0.0.1:4173/app.js",
+      "kind": "script",
+      "transferBytes": 288224,
+      "durationMs": 4282.6,
+      "inlined": false
+    }
+  ],
+  "coverage": {
+    "totalBytes": 287998,
+    "unusedBytes": 280302,
+    "entries": [
+      {
+        "url": "http://127.0.0.1:4173/app.js",
+        "totalBytes": 287998,
+        "unusedBytes": 280302,
+        "unusedPercent": 97.3
+      }
+    ]
+  },
+  "findings": [
+    {
+      "severity": "error",
+      "category": "Core Web Vitals",
+      "title": "LCP over budget",
+      "detail": "LCP is 5992 ms against a limit of 2500 ms.",
+      "evidence": "lcp_ms"
+    },
+    {
+      "severity": "error",
+      "category": "Core Web Vitals",
+      "title": "INP (lab interaction) over budget",
+      "detail": "INP (lab interaction) is 272 ms against a limit of 200 ms.",
+      "evidence": "inp_ms"
+    },
+    {
+      "severity": "warn",
+      "category": "Core Web Vitals",
+      "title": "Total blocking time over budget",
+      "detail": "Total blocking time is 966 ms against a limit of 300 ms.",
+      "evidence": "tbt_ms"
+    },
+    {
+      "severity": "warn",
+      "category": "Resources",
+      "title": "Render-blocking requests over budget",
+      "detail": "Render-blocking requests is 3 against a limit of 2.",
+      "evidence": "render_blocking_requests"
+    },
+    {
+      "severity": "warn",
+      "category": "Resources",
+      "title": "Unused JavaScript over budget",
+      "detail": "Unused JavaScript is 273.7 KiB against a limit of 175.8 KiB.",
+      "evidence": "unused_js_bytes"
+    },
+    {
+      "severity": "warn",
+      "category": "Rules",
+      "title": "Missing cache headers over budget",
+      "detail": "Missing cache headers is 7 against a limit of 0.",
+      "evidence": "cache_missing_count"
+    },
+    {
+      "severity": "warn",
+      "category": "Rules",
+      "title": "Oversized images over budget",
+      "detail": "Oversized images is 1 against a limit of 0.",
+      "evidence": "oversized_images"
+    },
+    {
+      "severity": "info",
+      "category": "Render path",
+      "title": "3 render-blocking resources",
+      "detail": "Head CSS/scripts block first paint and carry 294.2 KiB. Inline critical CSS or defer non-critical scripts.",
+      "evidence": "http://127.0.0.1:4173/styles.css, http://127.0.0.1:4173/theme.css, http://127.0.0.1:4173/app.js"
+    },
+    {
+      "severity": "info",
+      "category": "Caching",
+      "title": "7 static assets lack a reusable cache header",
+      "detail": "Set a long max-age or immutable Cache-Control on fingerprinted JS, CSS, images, and fonts."
+    },
+    {
+      "severity": "info",
+      "category": "Images",
+      "title": "4 images without width/height",
+      "detail": "Unsized images can shift layout after load and inflate CLS. Add intrinsic dimensions or aspect-ratio.",
+      "evidence": "http://127.0.0.1:4173/assets/hero.jpg, http://127.0.0.1:4173/assets/siwa.jpg, http://127.0.0.1:4173/assets/luxor.jpg"
+    },
+    {
+      "severity": "info",
+      "category": "JavaScript",
+      "title": "97% of app.js never ran",
+      "detail": "273.7 KiB of 281.2 KiB was unused during the audit.",
+      "evidence": "http://127.0.0.1:4173/app.js"
+    }
+  ],
+  "conditions": {
+    "throttle": "slow4g",
+    "cpu": 4,
+    "browser": "159.0.4402.55",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    }
+  },
+  "durationMs": 9195
+}
