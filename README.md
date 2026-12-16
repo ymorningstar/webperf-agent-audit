@@ -89,6 +89,10 @@ webperf-agent-audit/
 
 ---
 
+## Windows download
+
+**[Download webperf-agent-audit v0.2.0](https://github.com/ymorningstar/webperf-agent-audit/releases/latest)** — portable ZIP with embedded Node and Edge/CDP support. Double-click `WebPerfAudit.cmd`, paste a URL, and the HTML report opens in your browser.
+
 ## Quickstart
 
 Requires Node 22+ and a Chromium-family browser (Edge or Chrome). On Linux CI, Chrome is usually already installed; otherwise run `npx playwright-core install chromium`.

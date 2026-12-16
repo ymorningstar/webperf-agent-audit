@@ -1,6 +1,6 @@
 {
   "name": "webperf-agent-audit",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "CDP Core Web Vitals and render-blocking budget gate with an MCP server",
   "type": "module",
   "license": "MIT",
@@ -14,7 +14,8 @@
     "test": "vitest run",
     "audit:demo": "node dist/bin/cli.js audit http://127.0.0.1:4173 --budget perf-budget.json --html reports/atlas.html --throttle slow4g --cpu 4 --no-fail",
     "serve:demo": "node dist/bin/cli.js serve --root examples/atlas-travel --port 4173 --delay 60",
-    "mcp:smoke": "node scripts/mcp_smoke.mjs"
+    "mcp:smoke": "node scripts/mcp_smoke.mjs",
+    "build:exe": "npx --yes @yao-pkg/pkg dist/bin/cli.js --targets node22-win-x64 --output webperf.exe"
   },
   "dependencies": {
     "playwright-core": "^1.57.0"
@@ -40,5 +41,10 @@
     "mcp",
     "performance-budget",
     "lighthouse"
-  ]
+  ],
+  "pkg": {
+    "assets": [
+      "node_modules/playwright-core/**/*"
+    ]
+  }
 }
