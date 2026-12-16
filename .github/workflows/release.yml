@@ -1,0 +1,38 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with: { node-version: "24", cache: npm }
+      - run: npm ci
+      - run: npm run build
+      - name: Package portable app
+        shell: bash
+        run: |
+          mkdir -p packaging/app packaging/node_modules
+          cp -r dist/* packaging/app/
+          cp -r node_modules/playwright-core packaging/node_modules/
+          cp perf-budget.json packaging/
+          cp /c/Program\ Files/nodejs/node.exe packaging/node.exe
+          cat > packaging/WebPerfAudit.cmd <<'CMD'
+          @echo off
+          setlocal
+          cd /d "%~dp0"
+          set /p TARGET=Enter URL to audit:
+          "%~dp0node.exe" "%~dp0app\bin\cli.js" audit "%TARGET%" --budget perf-budget.json --throttle slow4g --cpu 4 --html "%~dp0report.html" --no-fail
+          if exist "%~dp0report.html" start "" "%~dp0report.html"
+          pause
+          CMD
+          cd packaging && python -c "import zipfile,pathlib; z=zipfile.ZipFile('../webperf-windows-x64.zip','w',zipfile.ZIP_DEFLATED); [z.write(p,p.relative_to('.')) for p in pathlib.Path('.').rglob('*') if p.is_file()]; z.close()"
+          cd .. && sha256sum webperf-windows-x64.zip > SHA256SUMS.txt
+      - name: Release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release create "${{ github.ref_name }}" webperf-windows-x64.zip SHA256SUMS.txt --title "webperf-agent-audit ${{ github.ref_name }}" --notes "Portable Windows audit app: embedded Node, Edge CDP audit, and an HTML report launcher."
