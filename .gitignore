@@ -5,3 +5,7 @@ reports/
 *.log
 .env
 trace.json
+
+SHA256SUMS.txt
+*-windows-x64.zip
+webperf.exe
